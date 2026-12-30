@@ -1,0 +1,31 @@
+{
+  "pieces": [
+    {
+      "title": "What are museums for?",
+      "type": "Video",
+      "date": "2026-11-20",
+      "date_shown": "November 2026",
+      "link": "",
+      "thumbnail": "/img/museum.jpg",
+      "hide": false
+    },
+    {
+      "title": "Local hero: the Kelpies",
+      "type": "Feature",
+      "date": "2026-11-10",
+      "date_shown": "November 2026",
+      "link": "",
+      "thumbnail": "/img/kelpies.jpg",
+      "hide": false
+    },
+    {
+      "title": "Open water swimmers petition council against new ‘Berlin Wall’ at Hackney’s West Reservoir",
+      "type": "News",
+      "date": "2026-10-15",
+      "date_shown": "October 2026",
+      "link": "",
+      "thumbnail": "/img/reservoir.jpg",
+      "hide": false
+    }
+  ]
+}

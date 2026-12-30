@@ -1,0 +1,28 @@
+{
+  "bio": "I spent years researching what it's like to work in companies all over the world, and telling important people how to make it better. They didn't always listen, so now I want to help people help themselves instead.",
+  "pieces": [
+    {
+      "title": "London’s food deserts",
+      "type": "News explainer",
+      "outlet": "Coursework",
+      "date": "2026-12-10",
+      "date_shown": "December 2026",
+      "opening": "You’ve probably never heard of a food desert, although thousands of Londoners get stranded in them every night.",
+      "full_text": "",
+      "link": "",
+      "link_text": "",
+      "picture": "",
+      "picture_description": "",
+      "thumbnail": "/img/deserts.jpg",
+      "hide": false,
+      "drawing": "food-deserts",
+      "layout": "Picture on the left",
+      "my_role": "I researched, scripted, presented and edited this explainer, and interviewed UCL’s Michał Iliev about night workers’ access to food in London.",
+      "picture_credit": "",
+      "video": "https://vimeo.com/1255165022",
+      "video_shape": "Tall"
+    }
+  ],
+  "coming_soon": "Coming soon",
+  "search_description": "Reporting and video on AI, technology and how we work, by journalist Megan Hollyman."
+}

@@ -1,0 +1,352 @@
+media:
+  input: static/img/uploads
+  output: /img/uploads
+  categories:
+  - image
+components:
+  title:
+    label: Headline
+    type: string
+    required: true
+    description: Put *asterisks* round anything in italics.
+  type:
+    label: Type of piece
+    type: string
+    description: Review, Reported feature, Video, Opinion…
+  outlet:
+    label: Where it ran
+    type: string
+    description: The Last Concierge, Coursework, Substack…
+  date:
+    label: Date
+    type: date
+    required: true
+    description: Sets the order of the row on the About page.
+  date_shown:
+    label: Date as readers see it
+    type: string
+    description: Optional. Use it for something looser, such as December 2026. Leave empty to show the full date.
+  opening:
+    label: Opening paragraphs
+    type: text
+    description: Leave a blank line between paragraphs. *Asterisks* for italics, **two** for bold.
+  full_text:
+    label: The rest of the piece
+    type: text
+    description: Optional. Paste it here to add a Read the rest button that opens it on the page.
+  link:
+    label: Link to the full piece
+    type: string
+    description: Optional. The web address where it lives.
+  link_text:
+    label: Words on the link
+    type: string
+    description: Optional. Leave empty for the usual wording.
+  picture:
+    label: Picture
+    type: image
+    description: Replaces the drawing. Only the top piece on a page has a big picture.
+  picture_description:
+    label: Picture description
+    type: string
+    description: One line for people who can't see it.
+  thumbnail:
+    label: Small picture for the About page
+    type: image
+    description: Optional. Leave empty to use the main picture.
+  hide:
+    label: Hide this piece from the site
+    type: boolean
+    default: false
+  drawing:
+    type: string
+    hidden: true
+  picture_credit:
+    label: Picture credit
+    type: string
+    description: Shown on the picture. For artwork, name the artist, the work and who gave permission.
+content:
+- name: culture
+  label: Culture
+  type: file
+  path: content/culture.json
+  fields:
+  - name: bio
+    label: Bio
+    type: text
+  - name: pieces
+    label: Pieces
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.title}'
+    fields:
+    - name: title
+      component: title
+    - name: type
+      component: type
+    - name: outlet
+      component: outlet
+    - name: date
+      component: date
+    - name: date_shown
+      component: date_shown
+    - name: opening
+      component: opening
+    - name: full_text
+      component: full_text
+    - name: link
+      component: link
+    - name: link_text
+      component: link_text
+    - name: picture
+      component: picture
+    - name: picture_description
+      component: picture_description
+    - name: picture_credit
+      component: picture_credit
+    - name: thumbnail
+      component: thumbnail
+    - name: hide
+      component: hide
+    - name: drawing
+      component: drawing
+    description: Drag to reorder. The top one is the lead.
+  - name: search_description
+    label: Description for Google
+    type: text
+- name: ai-and-work
+  label: AI & work
+  type: file
+  path: content/ai-and-work.json
+  fields:
+  - name: bio
+    label: Bio
+    type: text
+  - name: pieces
+    label: Pieces
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.title}'
+    fields:
+    - name: title
+      component: title
+      description: Put ==two equals signs== round words to highlight them.
+    - name: type
+      component: type
+    - name: outlet
+      component: outlet
+    - name: date
+      component: date
+    - name: date_shown
+      component: date_shown
+    - name: opening
+      component: opening
+    - name: my_role
+      label: My role
+      type: text
+      description: 'For videos: what you did.'
+    - name: full_text
+      component: full_text
+    - name: video
+      label: Video
+      type: text
+      description: Paste a Vimeo or YouTube link, or the embed code. It plays on the page. Set Layout to Picture on the left.
+    - name: video_shape
+      label: Video shape
+      type: select
+      default: Tall
+      options:
+        values:
+        - Tall
+        - Wide
+    - name: link
+      component: link
+    - name: link_text
+      component: link_text
+    - name: layout
+      label: Layout
+      type: select
+      default: Picture on the right
+      description: Use Picture on the left for videos.
+      options:
+        values:
+        - Picture on the right
+        - Picture on the left
+    - name: picture
+      component: picture
+      description: Replaces the drawing.
+    - name: picture_description
+      component: picture_description
+    - name: picture_credit
+      component: picture_credit
+    - name: thumbnail
+      component: thumbnail
+    - name: hide
+      component: hide
+    - name: drawing
+      component: drawing
+    description: Drag to reorder. The top one is the lead.
+  - name: coming_soon
+    label: Coming soon panel
+    type: string
+    description: Shown under the pieces. Leave empty to remove it.
+  - name: search_description
+    label: Description for Google
+    type: text
+- name: b2b-and-commercial
+  label: b2b & commercial
+  type: file
+  path: content/b2b-and-commercial.json
+  fields:
+  - name: bio
+    label: Bio
+    type: text
+  - name: pieces
+    label: Pieces
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.title}'
+    fields:
+    - name: title
+      component: title
+    - name: type
+      component: type
+    - name: outlet
+      component: outlet
+    - name: date
+      component: date
+    - name: date_shown
+      component: date_shown
+    - name: opening
+      component: opening
+    - name: full_text
+      component: full_text
+    - name: link
+      component: link
+    - name: link_text
+      component: link_text
+    - name: picture
+      component: picture
+    - name: picture_description
+      component: picture_description
+    - name: picture_credit
+      component: picture_credit
+    - name: thumbnail
+      component: thumbnail
+    - name: hide
+      component: hide
+    - name: drawing
+      component: drawing
+    description: Drag to reorder. The top one is the lead.
+  - name: search_description
+    label: Description for Google
+    type: text
+- name: other-work
+  label: Other work
+  type: file
+  path: content/other-work.json
+  fields:
+  - name: pieces
+    label: Pieces that only appear in the About page row
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{fields.title}'
+    fields:
+    - name: title
+      component: title
+    - name: type
+      component: type
+    - name: date
+      component: date
+    - name: date_shown
+      component: date_shown
+    - name: link
+      component: link
+    - name: thumbnail
+      component: thumbnail
+      label: Picture
+      description: ''
+    - name: hide
+      component: hide
+- name: about
+  label: About, contact and footer
+  type: file
+  path: content/about.json
+  fields:
+  - name: heading
+    label: Heading
+    type: string
+  - name: intro
+    label: About you
+    type: text
+    description: Leave a blank line between paragraphs.
+  - name: email
+    label: Email
+    type: string
+    description: Also used by the footer icon. Leave empty to hide it.
+  - name: phone
+    label: Phone
+    type: string
+    description: Leave empty to hide it.
+  - name: linkedin
+    label: LinkedIn address
+    type: string
+  - name: help_heading
+    label: Services heading
+    type: string
+  - name: help_1
+    label: First service
+    type: object
+    fields:
+    - name: label
+      label: Label
+      type: string
+    - name: title
+      label: Title
+      type: string
+    - name: text
+      label: Text
+      type: text
+  - name: help_2
+    label: Second service
+    type: object
+    fields:
+    - name: label
+      label: Label
+      type: string
+    - name: title
+      label: Title
+      type: string
+    - name: text
+      label: Text
+      type: text
+  - name: help_3
+    label: Third service
+    type: object
+    fields:
+    - name: label
+      label: Label
+      type: string
+    - name: title
+      label: Title
+      type: string
+    - name: text
+      label: Text
+      type: text
+  - name: work_heading
+    label: Heading over the row of work
+    type: string
+  - name: footer
+    label: Footer line on every page
+    type: text
+  - name: search_description
+    label: Description for Google
+    type: text
