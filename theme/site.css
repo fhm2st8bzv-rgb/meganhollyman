@@ -197,3 +197,5 @@ details.rest>div{display:flex;flex-direction:column;gap:16px;padding-top:22px}
 .js .breathe{animation:none}
 }
 @media (hover:none){a,button{transition:none}a:active,button:active{opacity:.5!important}.solid:active{transform:scale(.98)}}
+/* phones: no round photo above the bios */
+@media (max-width:699px){.face section[aria-label=About]>div:first-child{display:none}.face section[aria-label=About]{padding-top:26px!important}[data-k=ai] section[aria-label=About],[data-k=bb] section[aria-label=About]{padding-top:0!important;padding-bottom:0!important}}
