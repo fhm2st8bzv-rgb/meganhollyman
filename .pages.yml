@@ -244,6 +244,10 @@ content:
     - name: drawing
       component: drawing
     description: Drag to reorder. The top one is the lead.
+  - name: coming_soon
+    label: Coming soon panel
+    type: string
+    description: Shown under the pieces. Leave empty to remove it.
   - name: search_description
     label: Description for Google
     type: text

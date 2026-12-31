@@ -109,3 +109,6 @@ details.rest>div{display:flex;flex-direction:column;gap:16px;padding-top:22px}
 .soon span{display:inline-block;width:.55em;height:1em;margin-left:.35em;vertical-align:-.12em;background:#fff0dc;box-shadow:0 0 16px 5px rgba(255,240,220,.85)}
 @media (max-width:699px){.tall{flex-basis:100%}}
 .tall+div>div{margin-top:0!important}
+
+.soon.plain{background:#cfe3f3;border-radius:3px}
+.soon.plain p{color:#1b4488;font:500 clamp(24px,2.9vw,36px)/1.1 Archivo,system-ui,sans-serif;letter-spacing:-.035em}

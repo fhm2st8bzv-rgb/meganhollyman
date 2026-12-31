@@ -54,7 +54,7 @@ def get(d, key):
 def words(s):
     """*italic*, **bold**, ==highlight== and [link](https://...). Everything else shows as typed."""
     s = html.escape(s.strip(), quote=False)
-    s = re.sub(r'\[([^\]]+)\]\((https?://[^\s)]+)\)', lambda m: f'<a class="text" href="{m[2].replace(chr(34), "%22")}" style="color: inherit; text-underline-offset: 5px">{m[1]}</a>', s)
+    s = re.sub(r'\[([^\]]+)\]\((https?://[^\s)]+)\)', lambda m: f'<a class="text" href="{m[2].replace(chr(34), "%22")}" target="_blank" rel="noopener" style="color: inherit; text-underline-offset: 5px">{m[1]}</a>', s)
     s = re.sub(r'\*\*(.+?)\*\*', r'<strong style="font-weight: 600">\1</strong>', s)
     s = re.sub(r'(?<![\w*])\*([^*\n]+)\*(?![\w*])', r'<em>\1</em>', s)
     s = re.sub(r'==(.+?)==', r'<span style="background: linear-gradient(transparent 10%, #ffc3a0 10% 92%, transparent 92%)">\1</span>', s)
@@ -137,8 +137,8 @@ def onward(p, k, colour=''):
         out += f'<details class="rest"><summary class="solid" style="{SOLID[k]}"><span>Read the rest</span><span>Show less</span></summary><div>{paras(full)}</div></details>'
     if url:
         label = html.escape(get(p, 'link_text') or (f'Read on at {get(p, "outlet")}' if get(p, 'outlet') and k == 'cu' else 'Read on'))
-        out += (f'<a class="text" href="{url}" style="color: {colour}; text-underline-offset: 5px; margin-top: auto">{label}</a>' if k == 'cu'
-                else f'<a class="solid" href="{url}" style="{SOLID[k]}; margin-top: auto">{label}</a>')
+        out += (f'<a class="text" href="{url}" target="_blank" rel="noopener" style="color: {colour}; text-underline-offset: 5px; margin-top: auto">{label}</a>' if k == 'cu'
+                else f'<a class="solid" href="{url}" target="_blank" rel="noopener" style="{SOLID[k]}; margin-top: auto">{label}</a>')
     return out
 
 
@@ -185,7 +185,8 @@ def b2b_page():
     slots = lambda p: dict(type=words(get(p, 'type')), title=words(get(p, 'title')), body=paras(get(p, 'opening')), link=onward(p, 'bb'))
     lead = fill('b2b-lead', picture=picture(ps[0], 'bb'), **slots(ps[0])) if ps else ''
     items = ''.join(fill('b2b-item', dot=('#c4304a', '#1d2b42', '#24509a')[i % 3], **slots(p)) for i, p in enumerate(ps[1:]))
-    return fill('b2b', bio=words(get(b2b, 'bio')), lead=lead, items=items, **foot)
+    soon = fill('b2b-soon', text=words(get(b2b, 'coming_soon'))) if get(b2b, 'coming_soon') else ''
+    return fill('b2b', bio=words(get(b2b, 'bio')), lead=lead, items=fill('b2b-items', items=items) if items else '', soon=soon, **foot)
 
 
 def folio():
@@ -227,9 +228,15 @@ def about_page():
                 work_heading=words(get(about, 'work_heading')), pieces=folio(), **slots, **foot)
 
 
+def new_tab(h):
+    """Every link that leaves the site opens in a new tab."""
+    return re.sub(r'<a (?![^>]*target=)(?=[^>]*href="https?://)', '<a target="_blank" rel="noopener" ', h)
+
+
 FACES = [culture_page(), ai_page(), b2b_page(), about_page()]
 # an empty email or LinkedIn field takes its icon off the footer
 FACES = [re.sub(r'<a class="icon" href="(mailto:)?"[^>]*>.*?</a>', '', f, flags=re.S) for f in FACES]
+FACES = [new_tab(f) for f in FACES]
 DESC = [plain(get(c, 'search_description')) for c in (culture, ai, b2b, about)]
 
 # ------------------------------------------------------------------ files
