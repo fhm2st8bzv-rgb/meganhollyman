@@ -128,9 +128,9 @@ def video(p):
     m = re.search(r'(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:watch\?v=|embed/|shorts/))([\w-]{11})', v)
     if m:
         return f'https://www.youtube.com/watch?v={m[1]}', f'https://www.youtube-nocookie.com/embed/{m[1]}?autoplay=1'
-    m = re.search(r'linkedin\.com/(?:embed/)?feed/update/(urn:li:(?:share|ugcPost|activity):\d+)', v)
+    m = re.search(r'linkedin\.com/(?:embed/)?feed/update/(urn:li:(?:share|ugcPost|activity):\d+)(\?[\w=&;-]+)?', v)
     if m:  # LinkedIn shows the whole post, video included
-        return f'https://www.linkedin.com/feed/update/{m[1]}/', f'https://www.linkedin.com/embed/feed/update/{m[1]}?compact=1'
+        return f'https://www.linkedin.com/feed/update/{m[1]}/', f'https://www.linkedin.com/embed/feed/update/{m[1]}' + (m[2] or '').replace('&amp;', '&')
     if v:
         problems.append(f'{get(p, "title")}: the video is not a Vimeo, YouTube or LinkedIn embed link, so it was left out')
     return '', ''
