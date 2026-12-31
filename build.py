@@ -160,7 +160,7 @@ def culture_page():
     ps = ordered(culture.get('pieces'))
     slots = lambda p, c: dict(type=words(get(p, 'type')), meta=joined(get(p, 'outlet'), when(p)), title=words(get(p, 'title')), body=paras(get(p, 'opening')), link=onward(p, 'cu', c))
     lead = fill('culture-lead', picture=picture(ps[0], 'cu'), **slots(ps[0], '#7a1136')) if ps else ''
-    more = ''.join(fill('culture-item', gap='64px' if i else '0', **slots(p, '#3a0b20')) for i, p in enumerate(ps[1:]))
+    more = ''.join((theme(f'culture-swipe-{(i - 1) % 2}') if i else '') + fill('culture-item', gap='0', **slots(p, '#3a0b20')) for i, p in enumerate(ps[1:]))
     return fill('culture', bio=words(get(culture, 'bio')), lead=lead, more=fill('culture-more', items=more) if more else '', **foot)
 
 

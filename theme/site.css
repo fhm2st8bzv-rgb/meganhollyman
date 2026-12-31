@@ -112,3 +112,7 @@ details.rest>div{display:flex;flex-direction:column;gap:16px;padding-top:22px}
 
 .soon.plain{background:#cfe3f3;border-radius:3px}
 .soon.plain p{color:#1b4488;font:500 clamp(24px,2.9vw,36px)/1.1 Archivo,system-ui,sans-serif;letter-spacing:-.035em}
+
+/* a swipe of paint between Culture pieces */
+.swipe{display:block;height:54px;width:calc(100% + 2*(clamp(44px,7.5vw,104px) - clamp(28px,4.4vw,56px)));margin:32px calc(clamp(28px,4.4vw,56px) - clamp(44px,7.5vw,104px))}
+@media (max-width:699px){.swipe{height:42px;margin-top:26px;margin-bottom:26px}}
