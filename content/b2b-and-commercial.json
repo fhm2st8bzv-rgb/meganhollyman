@@ -1,5 +1,5 @@
 {
-  "bio": "I do b2b news writing and blogs, after four years at an award-winning creative agency where I worked with Fortune 50 and household brands across a variety of sectors.",
+  "bio": "I do b2b news writing and blogs, after four years at an award-winning creative agency where I worked with Fortune 50 companies and household brands across a variety of sectors.",
   "pieces": [
     {
       "title": "What does it cost to break the internet?",
@@ -10,10 +10,10 @@
       "video_shape": "Tall",
       "link": "https://everythinginearnest.substack.com/p/what-does-it-cost-to-break-the-internet",
       "link_text": "Read on Substack",
-      "picture_description": "Drawing of a web page snapped in two",
-      "hide": false,
       "picture": "/img/uploads/internet.jpg",
-      "thumbnail": "/img/uploads/internet.jpg"
+      "picture_description": "Drawing of a web page snapped in two",
+      "thumbnail": "/img/uploads/internet.jpg",
+      "hide": false
     },
     {
       "title": "Hackney Rugby Club hero video",
@@ -21,10 +21,10 @@
       "date": "2025-06-18",
       "date_shown": "June 2025",
       "opening": "Hackney Rugby club needed a way to tell their story to prospective sponsors.",
+      "my_role": "I produced and storyboarded this video for their website and social channels, and oversaw creative in post-production.",
       "video": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7341196300522090497?compact=1",
       "video_shape": "Wide",
-      "hide": false,
-      "my_role": "I produced and storyboarded this video for their website and social channels, and oversaw creative in post-production."
+      "hide": false
     }
   ],
   "coming_soon": "More coming soon",
