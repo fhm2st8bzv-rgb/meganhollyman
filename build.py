@@ -108,6 +108,9 @@ def picture(p, frame, link='', player='', watch=False):
         return ''
     if img and get(p, 'picture_credit'):
         h = h[:-6] + f'<span class="credit">{words(get(p, "picture_credit"))}</span></div>'
+    if watch and 'linkedin.com' in player and not img:  # LinkedIn's own player, with its own still
+        return (f'<div class="li"><iframe src="{html.escape(player)}" title="{html.escape(plain(get(p, "title")))}" loading="lazy" allowfullscreen '
+                'allow="fullscreen; picture-in-picture; encrypted-media"></iframe></div>')
     if watch and link:  # the whole picture opens the video
         i, j = h.index('>') + 1, h.rindex('</div>')
         label = html.escape(plain(get(p, 'title')))
