@@ -24,7 +24,9 @@
       "my_role": "I produced and storyboarded this video for their website and social channels, and oversaw creative in post-production.",
       "video": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7341196300522090497?compact=1",
       "video_shape": "Wide",
-      "hide": false
+      "hide": false,
+      "picture": "/img/uploads/rugby-cover.jpg",
+      "picture_description": "Drawing of a rugby ball flying between the posts"
     }
   ],
   "coming_soon": "More coming soon",
