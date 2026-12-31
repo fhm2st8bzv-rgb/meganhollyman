@@ -217,11 +217,9 @@ def folio():
     out = ''
     for p in newest(every):
         w, url = p['world'], safe(get(p, 'link'), get(p, 'title'))
-        tag, attrs = 'div', ''
-        if url and w in ('Culture', ''):
-            tag, attrs = 'a', f' href="{url}" target="_blank" rel="noopener"'
-        elif w:
-            tag, attrs = 'a', f' href="{PAGES[WORLD[w]]["url"]}" data-go="{WORLD[w]}"'
+        if not url:  # for now the row only shows pieces that open on another site
+            continue
+        tag, attrs = 'a', f' href="{url}" target="_blank" rel="noopener"'
         img = safe(get(p, 'thumbnail') or get(p, 'picture'), get(p, 'title'))
         pic = f'<img class="pic" src="{img}" alt="" style="{FILL}">' if img else ''
         out += (f'<li style="flex: 0 0 clamp(230px, 29%, 330px); min-width: 0; scroll-snap-align: start"><{tag} class="piece"{attrs} style="display: flex; flex-direction: column; gap: 10px; width: 100%; text-align: left; text-decoration: none">'
