@@ -6,7 +6,7 @@
       "date": "2026-11-20",
       "date_shown": "November 2026",
       "link": "",
-      "thumbnail": "/img/museum.jpg",
+      "thumbnail": "/img/uploads/museum.jpg",
       "hide": false
     },
     {
@@ -15,7 +15,7 @@
       "date": "2026-11-10",
       "date_shown": "November 2026",
       "link": "",
-      "thumbnail": "/img/kelpies.jpg",
+      "thumbnail": "/img/uploads/kelpies.jpg",
       "hide": false
     },
     {
@@ -24,7 +24,7 @@
       "date": "2026-10-15",
       "date_shown": "October 2026",
       "link": "",
-      "thumbnail": "/img/reservoir.jpg",
+      "thumbnail": "/img/uploads/reservoir.jpg",
       "hide": false
     }
   ]

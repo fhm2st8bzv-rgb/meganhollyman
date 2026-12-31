@@ -11,7 +11,9 @@
       "link": "https://everythinginearnest.substack.com/p/what-does-it-cost-to-break-the-internet",
       "link_text": "Read on at Like You Mean It",
       "picture_description": "Drawing of a web page snapped in two",
-      "hide": false
+      "hide": false,
+      "picture": "/img/uploads/internet.jpg",
+      "thumbnail": "/img/uploads/internet.jpg"
     },
     {
       "title": "Hackney Rugby Club hero video",
@@ -19,10 +21,10 @@
       "date": "2025-06-18",
       "date_shown": "June 2025",
       "opening": "Hackney Rugby club needed a way to tell their story to prospective sponsors.",
-      "full_text": "I produced and storyboarded this video for their website and social channels, and oversaw creative in post-production.",
       "video": "https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7341196300522090497?compact=1",
       "video_shape": "Wide",
-      "hide": false
+      "hide": false,
+      "my_role": "I produced and storyboarded this video for their website and social channels, and oversaw creative in post-production."
     }
   ],
   "coming_soon": "More coming soon",
