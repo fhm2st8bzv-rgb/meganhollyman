@@ -25,6 +25,7 @@ FRAME = {  # where an uploaded picture sits
 }
 WATCH = ('<span style="position: absolute; left: 0; bottom: 0; background: #ffb98e; color: #3b1c16; display: flex; align-items: center; gap: 10px; padding: 14px 22px 14px 16px; font: 600 18px \'IBM Plex Mono\', ui-monospace, monospace">'
          '<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="#3b1c16"><path d="M7 4L20 12L7 20Z"/></svg>Watch</span>')
+WATCH_B2B = WATCH.replace('#ffb98e', '#fdfeff').replace('#3b1c16', '#1b4488').replace("'IBM Plex Mono', ui-monospace, monospace", 'Figtree, sans-serif')
 FILL = 'position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover'
 problems = []
 
@@ -101,6 +102,8 @@ def picture(p, frame, link='', player='', watch=False):
         h = f'<div style="{FRAME[frame]}"><img class="pic" src="{img}" alt="{html.escape(get(p, "picture_description"))}" style="{FILL}"></div>'
     elif art and os.path.exists(os.path.join(ROOT, f'theme/drawings/{art}.html')):
         h = theme('drawings/' + art)
+    elif watch and link:  # a video with no cover picture yet
+        h = f'<div style="{FRAME[frame]}"><div style="position: absolute; inset: 0; background: {"#24509a" if frame == "bb" else "#5a2a20"}"></div></div>'
     else:
         return ''
     if img and get(p, 'picture_credit'):
@@ -111,7 +114,7 @@ def picture(p, frame, link='', player='', watch=False):
         play = f' data-video="{html.escape(player)}" data-title="{label}"' if player else ''
         if player and get(p, 'video_shape') != 'Wide':
             h, i, j = '<div class="tall">' + h[i:j] + '</div>', 18, 18 + j - i
-        h = h[:i] + f'<a class="play" href="{html.escape(link)}"{play} aria-label="Watch: {label}" style="display: block; position: relative; height: 100%; min-height: 340px; overflow: hidden">{h[i:j]}{WATCH}</a>' + h[j:]
+        h = h[:i] + f'<a class="play" href="{html.escape(link)}"{play} aria-label="Watch: {label}" style="display: block; position: relative; height: 100%; min-height: 340px; overflow: hidden">{h[i:j]}{WATCH_B2B if frame == "bb" else WATCH}</a>' + h[j:]
     return h
 
 
@@ -183,10 +186,18 @@ def ai_page():
 def b2b_page():
     ps = ordered(b2b.get('pieces'))
     slots = lambda p: dict(type=words(get(p, 'type')), title=words(get(p, 'title')), body=paras(get(p, 'opening')), link=onward(p, 'bb'))
-    lead = fill('b2b-lead', picture=picture(ps[0], 'bb'), **slots(ps[0])) if ps else ''
-    items = ''.join(fill('b2b-item', dot=('#c4304a', '#1d2b42', '#24509a')[i % 3], **slots(p)) for i, p in enumerate(ps[1:]))
+    out, small = '', []
+    for i, p in enumerate(ps):
+        page, player = video(p)
+        if page:  # videos get a full-width card, player first
+            out += fill('b2b-video', h='h2' if i else 'h1', role=fill('role', role=words(get(p, 'my_role'))) if get(p, 'my_role') else '', picture=picture(p, 'bb', page, player, True), **slots(dict(p, link='')))
+        elif i == 0:
+            out += fill('b2b-lead', picture=picture(p, 'bb'), **slots(p))
+        else:
+            small.append(p)
+    items = ''.join(fill('b2b-item', dot=('#c4304a', '#1d2b42', '#24509a')[i % 3], **slots(p)) for i, p in enumerate(small))
     soon = fill('b2b-soon', text=words(get(b2b, 'coming_soon'))) if get(b2b, 'coming_soon') else ''
-    return fill('b2b', bio=words(get(b2b, 'bio')), lead=lead, items=fill('b2b-items', items=items) if items else '', soon=soon, **foot)
+    return fill('b2b', bio=words(get(b2b, 'bio')), lead=out, items=fill('b2b-items', items=items) if items else '', soon=soon, **foot)
 
 
 def folio():

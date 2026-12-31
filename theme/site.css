@@ -57,20 +57,20 @@ header>a:not([aria-current]):hover{opacity:.72}
 
 *{-webkit-tap-highlight-color:transparent}
 html{overflow-y:scroll;-webkit-text-size-adjust:100%}
-body{padding-bottom:60px;transition:background .7s}
+body{padding-bottom:48px;transition:background .7s}
 img{max-width:100%}
 .face:focus{outline:none}
 header>a,nav a{display:inline-flex;align-items:center;box-sizing:border-box}
 header>a:not([aria-current]),nav a:not([aria-current]),.edge{text-decoration:none}
 .edge{display:block}
 .solid{display:inline-flex;align-items:center;text-decoration:none;box-sizing:border-box}
-.strip{position:fixed;left:0;right:0;bottom:0;height:60px;z-index:10;display:flex;align-items:center;justify-content:center;gap:14px;transition:background .7s,color .7s}
+.strip{position:fixed;left:0;right:0;bottom:0;height:48px;z-index:10;display:flex;align-items:center;justify-content:center;gap:14px;transition:background .7s,color .7s}
 .strip div{display:flex}.strip .dots{gap:11px}
 .strip a{color:inherit;width:44px;height:44px;display:flex;align-items:center;justify-content:center;opacity:.72}
 .dots i{width:9px;height:9px;border-radius:9px;background:currentColor;opacity:.32}.dots i.on{opacity:.85}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* the page turn: only while turning do the two pages become sides of a cube */
-.turning .stage{position:fixed;inset:0 0 60px;overflow:hidden;container-type:inline-size;perspective:2000px}
+.turning .stage{position:fixed;inset:0 0 48px;overflow:hidden;container-type:inline-size;perspective:2000px}
 .turning .cube{position:absolute;inset:0;transform-style:preserve-3d;animation:back .9s ease-in-out both}
 .turning .face{position:absolute;inset:0;overflow:hidden;isolation:isolate;backface-visibility:hidden;pointer-events:none}
 .turning .face *{animation-play-state:paused!important}

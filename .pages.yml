@@ -227,6 +227,22 @@ content:
       component: opening
     - name: full_text
       component: full_text
+    - name: my_role
+      label: My role
+      type: text
+      description: 'For videos: what you did.'
+    - name: video
+      label: Video
+      type: text
+      description: Paste a Vimeo or YouTube link, or the embed code. It plays on the page.
+    - name: video_shape
+      label: Video shape
+      type: select
+      default: Tall
+      options:
+        values:
+        - Tall
+        - Wide
     - name: link
       component: link
     - name: link_text
