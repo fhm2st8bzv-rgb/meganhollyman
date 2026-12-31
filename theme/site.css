@@ -131,15 +131,15 @@ details.rest>div{display:flex;flex-direction:column;gap:16px;padding-top:22px}
 /* ---------- phones: side menu, swipe, back to top ---------- */
 .burger,.where,.up,.tab{display:none}
 .burger,.shut,.up{border:0;padding:0;background:none;color:inherit;cursor:pointer;width:44px;height:44px;align-items:center;justify-content:center}
-#menu{box-sizing:border-box;width:min(300px,82vw);height:100dvh;max-width:none;max-height:none;margin:0 0 0 auto;padding:8px 18px 28px 28px;border:0;overflow-y:auto}
+#menu{box-sizing:border-box;width:min(240px,72vw);height:100dvh;max-width:none;max-height:none;margin:0 0 0 auto;padding:8px 18px 28px 28px;border:0;overflow-y:auto}
 #menu::backdrop{background:rgba(20,10,20,.45)}
 #menu[open]{animation:drawer .28s ease-out}
 @keyframes drawer{from{transform:translateX(100%)}}
-#menu nav{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:26px}
-#menu nav a{color:inherit;min-height:48px}
+#menu nav{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding-top:18px}
+#menu nav a{color:inherit;min-height:44px}
 #menu a[aria-current],.where a[aria-current]{text-decoration:underline #c4304a 3px;text-underline-offset:8px;text-decoration-skip-ink:none}
 #menu a[aria-current].n0,.where a[aria-current].n0{text-decoration-color:#f0502e}#menu a[aria-current].n1,.where a[aria-current].n1{text-decoration-color:#d94f3a}#menu a[aria-current].n3{text-decoration-color:currentColor}
-#menu .n0{font:italic 400 30px 'Bodoni Moda',Didot,serif}#menu .n1{font:600 22px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:-.03em}#menu .n2{font:600 23px Archivo,sans-serif;letter-spacing:-.02em}#menu .n3{font:500 22px Montserrat,system-ui,sans-serif;letter-spacing:-.02em}
+#menu nav a{font:500 17px/1.3 Montserrat,system-ui,sans-serif;letter-spacing:-.01em}
 .shut{display:flex;margin-left:auto}
 @media (max-width:699px){
 .js body{padding-bottom:0}
