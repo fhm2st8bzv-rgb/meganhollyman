@@ -154,7 +154,7 @@ content:
     - name: video
       label: Video
       type: text
-      description: Paste a Vimeo or YouTube link, or the embed code. It plays on the page. Set Layout to Picture on the left.
+      description: Paste a Vimeo or YouTube link, or the embed code from LinkedIn. It plays on the page. Set Layout to Picture on the left.
     - name: video_shape
       label: Video shape
       type: select
@@ -234,7 +234,7 @@ content:
     - name: video
       label: Video
       type: text
-      description: Paste a Vimeo or YouTube link, or the embed code. It plays on the page.
+      description: Paste a Vimeo or YouTube link, or the embed code from LinkedIn. It plays on the page.
     - name: video_shape
       label: Video shape
       type: select

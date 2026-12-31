@@ -119,7 +119,7 @@ def picture(p, frame, link='', player='', watch=False):
 
 
 def video(p):
-    """Turns a Vimeo or YouTube link (or the whole embed code) into a player that loads when pressed."""
+    """Turns a Vimeo or YouTube link, or any embed code from those or LinkedIn, into a player that loads when pressed."""
     v = get(p, 'video')
     m = re.search(r'vimeo\.com/(?:video/)?(\d+)(?:/|\?h=|&(?:amp;)?h=)?([0-9a-f]{8,})?', v)
     if m:
@@ -128,8 +128,11 @@ def video(p):
     m = re.search(r'(?:youtu\.be/|youtube(?:-nocookie)?\.com/(?:watch\?v=|embed/|shorts/))([\w-]{11})', v)
     if m:
         return f'https://www.youtube.com/watch?v={m[1]}', f'https://www.youtube-nocookie.com/embed/{m[1]}?autoplay=1'
+    m = re.search(r'linkedin\.com/(?:embed/)?feed/update/(urn:li:(?:share|ugcPost|activity):\d+)', v)
+    if m:  # LinkedIn shows the whole post, video included
+        return f'https://www.linkedin.com/feed/update/{m[1]}/', f'https://www.linkedin.com/embed/feed/update/{m[1]}?compact=1'
     if v:
-        problems.append(f'{get(p, "title")}: the video is not a Vimeo or YouTube link, so it was left out')
+        problems.append(f'{get(p, "title")}: the video is not a Vimeo, YouTube or LinkedIn embed link, so it was left out')
     return '', ''
 
 
