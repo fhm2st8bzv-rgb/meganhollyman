@@ -1,6 +1,6 @@
 (()=>{
 const P=[{"url": "/", "name": "Culture", "title": "Megan Hollyman: culture writing", "ground": "#3a0b20", "ink": "#fff0ea"}, {"url": "/ai-and-work/", "name": "AI & work", "title": "AI & work | Megan Hollyman", "ground": "#fff4ed", "ink": "#3b1c16"}, {"url": "/b2b-and-commercial/", "name": "b2b & commercial", "title": "b2b & commercial | Megan Hollyman", "ground": "#eaf4fb", "ink": "#1d2b42"}, {"url": "/about/", "name": "About", "title": "About Megan Hollyman, journalist", "ground": "#ffffff", "ink": "#1f2d75"}],$=s=>document.querySelector(s),stage=$('.cube'),strip=$('.strip'),menu=$('#menu'),up=$('.up'),PRE=false;
-let at=+$('.face').dataset.page,busy=false;const got={};
+let at=+$('.face').dataset.page,busy=false,want=null;const small=matchMedia('(max-width:699px)');const got={};
 const calm=matchMedia('(prefers-reduced-motion:reduce)');
 // fetch another page's content; its own address still works without any of this
 const get=i=>got[i]||=PRE?Promise.resolve(document.getElementById('t'+i).content.firstElementChild):fetch(P[i].url).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>new DOMParser().parseFromString(t,'text/html').querySelector('.face')).catch(e=>{delete got[i];throw e});
@@ -13,7 +13,7 @@ const dress=()=>{const p=P[at];document.body.style.background=strip.style.backgr
   a.href=P[l].url;a.dataset.go=l;a.setAttribute('aria-label','Previous page: '+P[l].name);b.href=P[r].url;b.dataset.go=r;b.setAttribute('aria-label','Next page: '+P[r].name)};
 const mark=()=>{if(!PRE)history.replaceState({i:at,y:scrollY},'')};
 const turn=async(to,dir,o={})=>{
-  if(busy||to===at)return;busy=true;up.classList.remove('show');let next;
+  if(busy){want=to;return}if(to===at)return;busy=true;want=null;up.classList.remove('show');let next;
   try{next=document.importNode(await get(to),true)}catch{location.href=P[to].url;return}
   if(!o.pop)mark();
   const old=$('.face'),y=scrollY,kept=old.contains(document.activeElement)||o.pop;
@@ -22,12 +22,12 @@ const turn=async(to,dir,o={})=>{
   if(!still){root.classList.add('turning');old.classList.add('out-'+dir);next.classList.add('in-'+dir)}
   stage.append(next);if(!still){old.scrollTop=y;next.scrollTop=o.y||0}
   dress();$('#say').textContent=P[at].name;
-  if(!still)await new Promise(r=>setTimeout(r,910));
+  if(!still)await new Promise(r=>setTimeout(r,small.matches?430:910));
   old.remove();next.classList.remove('in-'+dir);root.classList.remove('turning');next.scrollTop=0;scrollTo({top:o.y||0,behavior:'instant'});
-  if(kept)next.focus({preventScroll:true});busy=false;ahead();
+  if(kept)next.focus({preventScroll:true});busy=false;ahead();if(want!==null&&want!==at)turn(want,way(want));want=null;
 };
 const way=to=>(to-at+4)%4===3?'prev':'next';
-const ahead=()=>[1,3].forEach(d=>get((at+d)%4).catch(()=>{}));
+const ahead=()=>[1,3,2].forEach(d=>get((at+d)%4).catch(()=>{}));
 addEventListener('click',e=>{
   const s=e.target.closest('[data-slide]');
   if(s){const r=s.closest('section').querySelector('[data-row]');r.scrollBy({left:s.dataset.slide*r.clientWidth*.9,behavior:calm.matches?'auto':'smooth'});return}
@@ -52,30 +52,32 @@ if(!PRE){
 // phones: back to top shows only once the page has come to rest
 {let t;addEventListener('scroll',()=>{up.classList.remove('show');clearTimeout(t);t=setTimeout(()=>{if(!busy&&scrollY>innerHeight*.8)up.classList.add('show')},300)},{passive:true})}
 // phones: swipe to turn; the margin on that side is drawn out under the finger, naming the page it leads to
-{const small=matchMedia('(max-width:699px)'),REST=12,FULL=112,ARM=70;let g=null;
+{const REST=12,FULL=112,ARM=50;let g=null;
 const end=()=>{const q=g;g=null;if(!q?.tab)return;const t=q.tab;t.style.transition='transform .28s ease';q.pull(0);setTimeout(()=>t.remove(),300)};
 addEventListener('touchstart',e=>{
   if(g){end();return}
   const p=e.touches[0];
-  if(!small.matches||busy||menu.open||e.touches.length>1||(visualViewport?.scale||1)>1.05||p.clientX<20||p.clientX>innerWidth-20||e.target.closest?.('[data-row],iframe,input'))return;
-  g={x:p.clientX,y:p.clientY,t:e.timeStamp,d:0};
+  if(!small.matches||menu.open||e.touches.length>1||(visualViewport?.scale||1)>1.05||p.clientX<20||p.clientX>innerWidth-8||e.target.closest?.('[data-row],iframe,input'))return;
+  g={x:p.clientX,y:p.clientY,t:e.timeStamp,d:0,mid:busy};
 },{passive:true});
 addEventListener('touchmove',e=>{
   if(!g)return;const p=e.touches[0],dx=p.clientX-g.x,dy=p.clientY-g.y;
+  if(g.mid){g.dx=dx;return}
   if(!g.tab){
     if(Math.hypot(dx,dy)<10)return;
-    if(Math.abs(dx)<Math.abs(dy)*1.3){g=null;return}
+    if(Math.abs(dx)<Math.abs(dy)*1.1){g=null;return}
     const dir=dx<0?'next':'prev',face=$('.face'),edge=face.querySelectorAll('.edge')[dir==='next'?1:0],tab=document.createElement('div');
     tab.className='tab '+dir;tab.setAttribute('aria-hidden','true');tab.style.top=Math.max(0,face.querySelector('header').getBoundingClientRect().bottom)+'px';
     const c=edge.cloneNode(true);c.className='';c.removeAttribute('href');tab.append(c);document.body.append(tab);
     const s=dir==='next'?1:-1;
     Object.assign(g,{dir,tab,sign:-s,pull:d=>{tab.style.transform=`translateX(${s*(FULL-REST-Math.min(FULL-REST,d*.9))}px)`;tab.classList.toggle('ready',d>=ARM)}});
   }
-  if(e.cancelable)e.preventDefault();
   g.d=Math.max(0,dx*g.sign);g.pull(g.d);
-},{passive:false});
+},{passive:true});
 addEventListener('touchend',e=>{
-  if(!g)return;const {tab,dir,d,t}=g,go=tab&&(d>=ARM||d>30&&d/(e.timeStamp-t)>.45);end();
+  if(!g)return;
+  if(g.mid){const x=g.dx||0;g=null;if(Math.abs(x)>=ARM)turn((at+(x<0?1:3))%4,x<0?'next':'prev');return} // a swipe made mid-turn follows on
+  const {tab,dir,d,t}=g,go=tab&&(d>=ARM||d>18&&d/(e.timeStamp-t)>.3);end();
   if(go)turn((at+(dir==='next'?1:3))%4,dir);
 },{passive:true});
 addEventListener('touchcancel',end,{passive:true});}

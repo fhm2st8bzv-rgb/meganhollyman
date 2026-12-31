@@ -114,7 +114,7 @@ details.rest>div{display:flex;flex-direction:column;gap:16px;padding-top:22px}
 .soon.plain p{color:#1b4488;font:500 clamp(24px,2.9vw,36px)/1.1 Archivo,system-ui,sans-serif;letter-spacing:-.035em}
 
 /* a swipe of paint between Culture pieces */
-.swipe{display:block;height:54px;width:calc(100% + 2*(clamp(44px,7.5vw,104px) - clamp(28px,4.4vw,56px)));margin:32px calc(clamp(28px,4.4vw,56px) - clamp(44px,7.5vw,104px))}
+.swipe{display:block;max-width:none;height:54px;width:calc(100% + 2*(clamp(44px,7.5vw,104px) - clamp(28px,4.4vw,56px)));margin:32px calc(clamp(28px,4.4vw,56px) - clamp(44px,7.5vw,104px))}
 @media (max-width:699px){.swipe{height:42px;margin-top:26px;margin-bottom:26px}}
 
 .li{flex:1.3 1 min(504px,100%);min-width:0;min-height:420px;position:relative}.li iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
@@ -152,13 +152,13 @@ details.rest>div{display:flex;flex-direction:column;gap:16px;padding-top:22px}
 .js .face header>a:not([aria-current]),.js .face header nav a:not([aria-current]),.js [data-k=ab] header nav{display:none}
 .js .face header nav{flex-basis:auto}
 .js [data-k] header nav a{font-size:21px!important}.js [data-k=cu] header nav a{font-size:27px!important}
-.js .burger{display:flex;margin-right:-8px}
+.js .burger{display:flex;width:60px;height:60px;margin-right:-16px}
 /* photo above the bio */
 .face section[aria-label=About]{flex-direction:column;align-items:flex-start!important;gap:14px!important}
 .face section[aria-label=About]>p{flex:none!important}
 /* Culture's lead: no painted frame, card runs margin to margin */
 [data-k=cu] article{padding:0!important;margin:0 -18px}
-[data-k=cu] article>svg{display:none}
+[data-k=cu] article>.art{display:none}
 /* where you are */
 .where{display:flex;justify-content:center;gap:0 18px;margin-bottom:4px}
 .face .where a{color:inherit;display:inline-flex;align-items:center;min-height:44px;font:inherit;font-size:14px;white-space:nowrap;text-decoration-thickness:2px;text-underline-offset:6px}
@@ -188,3 +188,12 @@ details.rest>div{display:flex;flex-direction:column;gap:16px;padding-top:22px}
 @media (max-width:360px){.where{flex-wrap:wrap}}
 @media (max-width:699px) and (hover:hover){.js .edge:hover{width:18px!important}}
 .li .play{position:absolute;inset:0;display:block;overflow:hidden}.li .blank{position:absolute;inset:0;background:#cfe3f3}
+
+/* phones: a quick turn that moves at once, and every tap answers under the finger */
+@media (max-width:699px){
+.turning .cube{animation-duration:.42s}
+.out-next,.in-next,.out-prev,.in-prev{animation-duration:.42s;animation-timing-function:cubic-bezier(.2,.7,.25,1)}
+#menu[open]{animation-duration:.18s}
+.js .breathe{animation:none}
+}
+@media (hover:none){a,button{transition:none}a:active,button:active{opacity:.5!important}.solid:active{transform:scale(.98)}}
