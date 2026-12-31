@@ -68,7 +68,7 @@ header>a:not([aria-current]),nav a:not([aria-current]),.edge{text-decoration:non
 .strip div{display:flex}.strip .dots{gap:11px}
 .strip a{color:inherit;width:44px;height:44px;display:flex;align-items:center;justify-content:center;opacity:.72}
 .dots i{width:9px;height:9px;border-radius:9px;background:currentColor;opacity:.32}.dots i.on{opacity:.85}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.sr{position:absolute;top:0;margin:0;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 /* the page turn: only while turning do the two pages become sides of a cube */
 .turning .stage{position:fixed;inset:0 0 48px;overflow:hidden;container-type:inline-size;perspective:2000px}
 .turning .cube{position:absolute;inset:0;transform-style:preserve-3d;animation:back .9s ease-in-out both}
@@ -127,3 +127,63 @@ details.rest>div{display:flex;flex-direction:column;gap:16px;padding-top:22px}
 @keyframes dot2{0%{opacity:0}40%,100%{opacity:1}}
 @keyframes dot3{0%{opacity:0}60%,100%{opacity:1}}
 @media (prefers-reduced-motion:reduce){.dots3 i{animation:none}}
+
+/* ---------- phones: side menu, swipe, back to top ---------- */
+.burger,.where,.up,.tab{display:none}
+.burger,.shut,.up{border:0;padding:0;background:none;color:inherit;cursor:pointer;width:44px;height:44px;align-items:center;justify-content:center}
+#menu{box-sizing:border-box;width:min(300px,82vw);height:100dvh;max-width:none;max-height:none;margin:0 0 0 auto;padding:8px 18px 28px 28px;border:0;overflow-y:auto}
+#menu::backdrop{background:rgba(20,10,20,.45)}
+#menu[open]{animation:drawer .28s ease-out}
+@keyframes drawer{from{transform:translateX(100%)}}
+#menu nav{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding-top:26px}
+#menu nav a{color:inherit;min-height:48px}
+#menu a[aria-current],.where a[aria-current]{text-decoration:underline #c4304a 3px;text-underline-offset:8px;text-decoration-skip-ink:none}
+#menu a[aria-current].n0,.where a[aria-current].n0{text-decoration-color:#f0502e}#menu a[aria-current].n1,.where a[aria-current].n1{text-decoration-color:#d94f3a}#menu a[aria-current].n3{text-decoration-color:currentColor}
+#menu .n0{font:italic 400 30px 'Bodoni Moda',Didot,serif}#menu .n1{font:600 22px 'IBM Plex Mono',ui-monospace,monospace;letter-spacing:-.03em}#menu .n2{font:600 23px Archivo,sans-serif;letter-spacing:-.02em}#menu .n3{font:500 22px Montserrat,system-ui,sans-serif;letter-spacing:-.02em}
+.shut{display:flex;margin-left:auto}
+@media (max-width:699px){
+.js body{padding-bottom:0}
+.js .strip{display:none}
+.js .turning .stage,.js.turning .stage{inset:0}
+.js .face>div{min-height:100dvh!important}
+.js .edge{--hd:60px}
+.js .face{touch-action:pan-y pinch-zoom}
+.js .face header{flex-wrap:nowrap!important;min-height:60px!important}
+.js .face header>a:not([aria-current]),.js .face header nav a:not([aria-current]),.js [data-k=ab] header nav{display:none}
+.js .face header nav{flex-basis:auto}
+.js [data-k] header nav a{font-size:21px!important}.js [data-k=cu] header nav a{font-size:27px!important}
+.js .burger{display:flex;margin-right:-8px}
+/* photo above the bio */
+.face section[aria-label=About]{flex-direction:column;align-items:flex-start!important;gap:14px!important}
+.face section[aria-label=About]>p{flex:none!important}
+/* Culture's lead: no painted frame, card runs margin to margin */
+[data-k=cu] article{padding:0!important;margin:0 -18px}
+[data-k=cu] article>svg{display:none}
+/* where you are */
+.where{display:flex;justify-content:center;gap:0 18px;margin-bottom:4px}
+.face .where a{color:inherit;display:inline-flex;align-items:center;min-height:44px;font:inherit;font-size:14px;white-space:nowrap;text-decoration-thickness:2px;text-underline-offset:6px}
+.face .where a:not([aria-current]){text-decoration:none;opacity:.8}
+.face .where a[aria-current]{text-decoration-color:currentColor}
+/* back to top */
+.js .up{display:flex;position:fixed;z-index:9;right:22px;bottom:calc(18px + env(safe-area-inset-bottom));border-radius:99px;background:#1f2d75;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.35),0 3px 12px rgba(20,10,30,.25);opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s}
+.js .up.show{opacity:1;visibility:visible;transform:none}
+.up[data-k="0"]{background:#3a0b20!important;color:#fff0ea!important}.up[data-k="1"]{background:#3b1c16!important;color:#fff4ed!important}.up[data-k="2"]{background:#24509a!important}
+/* the margin drawn out by a swipe */
+.tab{display:block;position:fixed;z-index:8;bottom:0;width:112px;overflow:hidden;pointer-events:none;will-change:transform}
+.tab.next{right:0}.tab.prev{left:0}
+.tab>a{width:100%!important;clip-path:none!important}
+.tab span{display:block;top:50%!important;left:50%!important;right:auto!important;transform:translate(-50%,-50%) scale(.92)!important;opacity:.55;transition:opacity .15s,transform .15s}
+.tab span{font-size:23px!important}
+.tab.ready span{opacity:1;transform:translate(-50%,-50%) scale(1.06)!important}
+}
+@media (max-width:699px) and (hover:none){.js .edge{pointer-events:none}}
+@media (max-width:360px){.where{gap:0 12px}.face .where a{font-size:13px}}
+@media (prefers-reduced-motion:reduce){#menu[open]{animation:none}.js .up{transition:none}}
+@media print{.burger,.up,.where{display:none!important}}
+@media (max-width:699px){
+.face[data-k=ai] .where{gap:0 13px}.face[data-k=ai] .where a{font-size:12px;letter-spacing:-.03em}
+[data-k=cu] article>div>div:first-child{padding-left:18px!important;padding-right:18px!important}
+}
+@media (max-width:360px){.face[data-k=ai] .where{gap:0 9px}.face[data-k=ai] .where a{font-size:11.5px}}
+@media (max-width:360px){.where{flex-wrap:wrap}}
+@media (max-width:699px) and (hover:hover){.js .edge:hover{width:18px!important}}

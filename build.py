@@ -299,6 +299,29 @@ def strip(i):
             f'<div class="dots" aria-hidden="true">{dots}</div></div><p class="sr" id="say" role="status"></p>')
 
 
+# phones: a menu button in the header, and the four pages named above the footer
+BURGER = ('<button type="button" class="burger" aria-haspopup="dialog" aria-label="Menu"><svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" '
+          'fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M4 7.5H24M4 14H24M4 20.5H24"/></svg></button>')
+
+
+def links(i):
+    return ''.join(f'<a class="n{j}" href="{q["url"]}" data-go="{j}"{" aria-current=page" if i == j else ""}>{html.escape(q["name"])}</a>' for j, q in enumerate(PAGES))
+
+
+def for_phones(i):
+    face, n = re.subn(r'</nav>\s*</header>', lambda m: '</nav>' + BURGER + '</header>', FACES[i])
+    face, k = re.subn(r'<footer\b[^>]*>', lambda m: m[0] + f'<nav class="where" aria-label="Where you are">{links(i)}</nav>', face)
+    assert n == k == 1, PAGES[i]['name']
+    return face
+
+
+def extras(i):
+    cross = '<svg aria-hidden="true" width="28" height="28" viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"><path d="M6 6L22 22M22 6L6 22"/></svg>'
+    up = '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 14.5L12 7.5L19 14.5"/></svg>'
+    return (f'<dialog id="menu" aria-label="Menu"><button type="button" class="shut" aria-label="Close menu">{cross}</button><nav>{links(i)}</nav></dialog>'
+            f'<button type="button" class="up" aria-label="Back to top">{up}</button>')
+
+
 save(CSS[1:], css)
 save(JS[1:], js)
 person = json.dumps({'@context': 'https://schema.org', '@type': 'Person', 'name': 'Megan Hollyman', 'jobTitle': 'Journalist', 'url': DOMAIN + '/', 'sameAs': [get(about, 'linkedin')]}).replace('<', '\\u003c')
@@ -316,12 +339,14 @@ for i, p in enumerate(PAGES):
 <link rel="canonical" href="{u}">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Megan Hollyman"><meta property="og:title" content="{e(p['title'])}"><meta property="og:description" content="{e(DESC[i])}"><meta property="og:url" content="{u}"><meta property="og:image" content="{DOMAIN}/img/share-{p['k']}.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="{CSS}">
 <script type="application/ld+json">{person}</script>
 </head>
 <body style="background:{p['ground']}">
-<div class="stage"><div class="cube"><main class="face" data-page="{i}" data-k="{p['k']}" tabindex="-1">{FACES[i]}</main></div></div>
+<div class="stage"><div class="cube"><main class="face" data-page="{i}" data-k="{p['k']}" tabindex="-1">{for_phones(i)}</main></div></div>
 {strip(i)}
+{extras(i)}
 <script src="{JS}" defer></script>
 </body>
 </html>
